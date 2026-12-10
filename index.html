@@ -61,6 +61,28 @@ x-connector{display:block;position:relative;overflow:visible;border:0}
 #ovList button:hover,#ovList button.cur{border-color:#FF8A4C}
 .ovn{font:700 13px 'JetBrains Mono',monospace;color:#B8B4AB;min-width:24px}
 .ovm{margin-left:auto;font:700 12px 'JetBrains Mono';background:#FF8A4C;color:#141414;padding:2px 6px}
+.stage .hc{width:420px}.stage .lk .pill{font-size:20px;white-space:nowrap}
+
+/* slide editor */
+#edbar{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#141414;color:#ECE9E2;padding:8px 10px;border:2px solid #ECE9E2;width:max-content;max-width:calc(100% - 24px);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#edbar[hidden]{display:none}
+#edbar button{font:600 14px Inter,Arial,sans-serif;color:#ECE9E2;background:#232323;border:2px solid #3a3a3a;min-height:36px;padding:0 10px;cursor:pointer}
+#edbar button:hover{border-color:#ECE9E2}
+#edbar button.pri{background:#E64980;border-color:#E64980;color:#fff}
+#edbar .edsep{width:2px;align-self:stretch;background:#3a3a3a}
+#edStat{font:500 13px Inter,Arial,sans-serif;color:#C9C5BC;flex-basis:100%;text-align:center;margin:0}
+.stagewrap{position:relative}
+body.editing .stage>section.on [data-eid]:hover{outline:2px dashed rgba(230,73,128,.6);outline-offset:2px}
+.stage .ue-sel{outline:4px solid #E64980!important;outline-offset:3px}
+.stage [contenteditable="true"]{outline:4px solid #7950F2!important;outline-offset:3px;cursor:text}
+.stage .ue-hidden{display:none!important}
+.stage .ue-item{position:absolute;z-index:5;box-sizing:border-box}
+.stage .ue-img img{width:100%;height:100%;object-fit:contain;display:block}
+.stage .ue-tx{font-family:Inter,Arial,sans-serif;line-height:1.3;color:inherit;white-space:pre-wrap;min-height:inherit}
+.stage .ue-drag,.stage .ue-size{display:none}
+body.editing .stage .ue-item{outline:2px dashed #E64980}
+body.editing .stage .ue-drag{display:block;position:absolute;left:-2px;top:-38px;font:700 20px Inter,Arial,sans-serif;background:#E64980;color:#fff;padding:4px 12px;cursor:move;user-select:none;touch-action:none}
+body.editing .stage .ue-size{display:block;position:absolute;right:-14px;bottom:-14px;width:28px;height:28px;background:#E64980;border:3px solid #fff;cursor:nwse-resize;touch-action:none}
 /* map slide */
 .stage>section.mapslide{padding:48px 52px 48px 56px;gap:36px;flex-direction:row}
 :where(.stage) :where(p,h1,h2,h3,ul,ol){margin:0}
@@ -98,6 +120,8 @@ x-connector{display:block;position:relative;overflow:visible;border:0}
 .ireg span{font:700 15px 'JetBrains Mono',monospace;padding:2px 7px;border:2px solid #141414}
 .ireg .rp{background:#D3F9D8}.ireg .rm{background:#141414;color:#ECE9E2}
 .ipw{display:flex;flex-wrap:wrap;gap:6px}
+.idir{border-left:5px solid var(--c);padding:4px 0 2px 12px;margin:8px 0 10px}
+.ih2{font:700 19px/1.2 'Space Grotesk',Arial;margin:4px 0!important}
 .pwtag{font:700 15px Inter;padding:2px 8px;border:2px solid var(--c);color:#141414;background:color-mix(in srgb,var(--c) 18%,white)}
 .msvg .mx{fill:none;stroke:#D2CDC3;stroke-width:2.5}
 .msvg .me{fill:none;stroke-linecap:round;stroke-linejoin:round;cursor:pointer}
@@ -357,6 +381,7 @@ x-connector{display:block;position:relative;overflow:visible;border:0}
 </header>
 
 <main id="present" class="view">
+<div id="edbar" hidden><button data-ed="addText">Add text</button><button data-ed="addImg">Add image</button><span class="edsep"></span><button data-ed="smaller" title="Smaller text">A−</button><button data-ed="bigger" title="Bigger text">A+</button><button data-ed="parent">Select parent</button><button data-ed="remove">Remove</button><span class="edsep"></span><button data-ed="undo">Undo</button><button data-ed="resetSlide">Reset slide</button><button data-ed="resetAll">Reset all</button><span class="edsep"></span><button data-ed="save" class="pri">Save site file</button><button data-ed="done">Done</button><p id="edStat"></p></div><input type="file" id="edFile" accept="image/*" hidden>
 <div class="stagewrap"><div class="stage">
 <section id="cover" class="ka dark">
 <svg class="bg" aria-label="" width="1920" height="1080" viewBox="0 0 1920 1080"><filter id="gr-cover" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.93 0 0 0 0 0.91 0 0 0 0 0.89 1.6 0 0 0 -0.78"/></filter><rect width="1920" height="1080" filter="url(#gr-cover)" opacity="0.5"/></svg>
@@ -448,7 +473,7 @@ x-connector{display:block;position:relative;overflow:visible;border:0}
 </table>
 <p class="tx2 mt2">Glycogen’s many branches give many ends to break down at once. Glycoproteins: N-linked on asparagine, O-linked on serine or threonine.</p></div>
 </div>
-<div class="foot"><p class="fl">BIOC 3300 · FINAL REVIEW</p><div class="fr"><p class="fl">11–12 · FUEL &amp; ENERGY</p><div class="pg"></div></div></div>
+<div class="foot"><p class="fl">BIOC 3300 · FINAL REVIEW</p><div class="fr"><p class="fl">11–12 · CARBOHYDRATES &amp; ENERGY</p><div class="pg"></div></div></div>
 <aside>Old review: anomers interconvert by mutarotation in water; glucose is about 64% beta. Storage: glycogen short term, triacylglycerol long term.</aside>
 </section>
 
@@ -471,7 +496,7 @@ x-connector{display:block;position:relative;overflow:visible;border:0}
 <div class="card"><p class="lab">INSIDE CELLS</p><p class="tx2">Proteins tagged with ubiquitin are unfolded and chopped up by the <b>proteasome</b> (uses ATP).</p></div>
 <div class="card acc"><p class="lab">THEN</p><p class="tx2">Monomers are stored as polymers (glycogen, triacylglycerols) or used for energy or synthesis.</p></div>
 </div>
-<div class="foot"><p class="fl">BIOC 3300 · FINAL REVIEW</p><div class="fr"><p class="fl">11–12 · FUEL &amp; ENERGY</p><div class="pg"></div></div></div>
+<div class="foot"><p class="fl">BIOC 3300 · FINAL REVIEW</p><div class="fr"><p class="fl">11–12 · CARBOHYDRATES &amp; ENERGY</p><div class="pg"></div></div></div>
 <aside>This is Figure 12.10 in one row: downward arrows are catabolism, upward arrows anabolism. The reduced cofactors NADH and QH2 made by catabolism are reoxidized by oxidative phosphorylation to make ATP.</aside>
 </section>
 
@@ -491,7 +516,7 @@ x-connector{display:block;position:relative;overflow:visible;border:0}
 <p class="tx2 mt2"><b>ATP sits in the middle.</b> Molecules above it can make ATP (glycolysis steps 7 and 10). ATP can phosphorylate molecules below it (steps 1 and 3).</p>
 </div>
 </div>
-<div class="foot"><p class="fl">BIOC 3300 · FINAL REVIEW</p><div class="fr"><p class="fl">11–12 · FUEL &amp; ENERGY</p><div class="pg"></div></div></div>
+<div class="foot"><p class="fl">BIOC 3300 · FINAL REVIEW</p><div class="fr"><p class="fl">11–12 · CARBOHYDRATES &amp; ENERGY</p><div class="pg"></div></div></div>
 <aside>Why ATP hydrolysis releases so much energy: less repulsion between negative charges, resonance-stabilized phosphate, and better solvation of the products. The ladder connects to glycolysis: every time we make or spend ATP there, point back here. OIL RIG: oxidation is loss, reduction is gain.</aside>
 </section>
 
@@ -509,7 +534,7 @@ x-connector{display:block;position:relative;overflow:visible;border:0}
 <tr><td>Biotin</td><td>B7</td><td>adds CO₂</td><td>pyruvate carboxylase</td></tr>
 <tr><td>Pyridoxal phosphate</td><td>B6</td><td>moves amino groups</td><td>aminotransferases</td></tr>
 </table>
-<div class="foot"><p class="fl">BIOC 3300 · FINAL REVIEW</p><div class="fr"><p class="fl">11–12 · FUEL &amp; ENERGY</p><div class="pg"></div></div></div>
+<div class="foot"><p class="fl">BIOC 3300 · FINAL REVIEW</p><div class="fr"><p class="fl">11–12 · CARBOHYDRATES &amp; ENERGY</p><div class="pg"></div></div></div>
 <aside>OIL RIG: NAD+ is the oxidizing agent and gets reduced to NADH.</aside>
 </section>
 
@@ -788,8 +813,7 @@ x-connector{display:block;position:relative;overflow:visible;border:0}
 <svg class="ht" aria-label="" width="330" height="118" viewBox="0 0 330 118"><g fill="#141414"><circle cx="82.5" cy="7.5" r="0.7"/><circle cx="97.5" cy="7.5" r="1"/><circle cx="112.5" cy="7.5" r="1.2"/><circle cx="127.5" cy="7.5" r="1.5"/><circle cx="142.5" cy="7.5" r="1.8"/><circle cx="157.5" cy="7.5" r="2.1"/><circle cx="172.5" cy="7.5" r="2.4"/><circle cx="187.5" cy="7.5" r="2.7"/><circle cx="202.5" cy="7.5" r="3.1"/><circle cx="217.5" cy="7.5" r="3.4"/><circle cx="232.5" cy="7.5" r="3.8"/><circle cx="247.5" cy="7.5" r="4.2"/><circle cx="262.5" cy="7.5" r="4.7"/><circle cx="277.5" cy="7.5" r="5.1"/><circle cx="292.5" cy="7.5" r="5.5"/><circle cx="307.5" cy="7.5" r="6"/><circle cx="322.5" cy="7.5" r="6.5"/><circle cx="97.5" cy="22.5" r="0.8"/><circle cx="112.5" cy="22.5" r="1.1"/><circle cx="127.5" cy="22.5" r="1.3"/><circle cx="142.5" cy="22.5" r="1.5"/><circle cx="157.5" cy="22.5" r="1.8"/><circle cx="172.5" cy="22.5" r="2.1"/><circle cx="187.5" cy="22.5" r="2.4"/><circle cx="202.5" cy="22.5" r="2.7"/><circle cx="217.5" cy="22.5" r="3"/><circle cx="232.5" cy="22.5" r="3.4"/><circle cx="247.5" cy="22.5" r="3.7"/><circle cx="262.5" cy="22.5" r="4.1"/><circle cx="277.5" cy="22.5" r="4.5"/><circle cx="292.5" cy="22.5" r="4.9"/><circle cx="307.5" cy="22.5" r="5.3"/><circle cx="322.5" cy="22.5" r="5.7"/><circle cx="97.5" cy="37.5" r="0.7"/><circle cx="112.5" cy="37.5" r="0.9"/><circle cx="127.5" cy="37.5" r="1.1"/><circle cx="142.5" cy="37.5" r="1.3"/><circle cx="157.5" cy="37.5" r="1.6"/><circle cx="172.5" cy="37.5" r="1.8"/><circle cx="187.5" cy="37.5" r="2.1"/><circle cx="202.5" cy="37.5" r="2.3"/><circle cx="217.5" cy="37.5" r="2.6"/><circle cx="232.5" cy="37.5" r="2.9"/><circle cx="247.5" cy="37.5" r="3.2"/><circle cx="262.5" cy="37.5" r="3.5"/><circle cx="277.5" cy="37.5" r="3.9"/><circle cx="292.5" cy="37.5" r="4.2"/><circle cx="307.5" cy="37.5" r="4.5"/><circle cx="322.5" cy="37.5" r="4.9"/><circle cx="112.5" cy="52.5" r="0.8"/><circle cx="127.5" cy="52.5" r="0.9"/><circle cx="142.5" cy="52.5" r="1.1"/><circle cx="157.5" cy="52.5" r="1.3"/><circle cx="172.5" cy="52.5" r="1.5"/><circle cx="187.5" cy="52.5" r="1.7"/><circle cx="202.5" cy="52.5" r="2"/><circle cx="217.5" cy="52.5" r="2.2"/><circle cx="232.5" cy="52.5" r="2.4"/><circle cx="247.5" cy="52.5" r="2.7"/><circle cx="262.5" cy="52.5" r="3"/><circle cx="277.5" cy="52.5" r="3.2"/><circle cx="292.5" cy="52.5" r="3.5"/><circle cx="307.5" cy="52.5" r="3.8"/><circle cx="322.5" cy="52.5" r="4.1"/><circle cx="127.5" cy="67.5" r="0.8"/><circle cx="142.5" cy="67.5" r="0.9"/><circle cx="157.5" cy="67.5" r="1.1"/><circle cx="172.5" cy="67.5" r="1.2"/><circle cx="187.5" cy="67.5" r="1.4"/><circle cx="202.5" cy="67.5" r="1.6"/><circle cx="217.5" cy="67.5" r="1.8"/><circle cx="232.5" cy="67.5" r="2"/><circle cx="247.5" cy="67.5" r="2.2"/><circle cx="262.5" cy="67.5" r="2.4"/><circle cx="277.5" cy="67.5" r="2.6"/><circle cx="292.5" cy="67.5" r="2.9"/><circle cx="307.5" cy="67.5" r="3.1"/><circle cx="322.5" cy="67.5" r="3.3"/><circle cx="157.5" cy="82.5" r="0.8"/><circle cx="172.5" cy="82.5" r="0.9"/><circle cx="187.5" cy="82.5" r="1.1"/><circle cx="202.5" cy="82.5" r="1.2"/><circle cx="217.5" cy="82.5" r="1.4"/><circle cx="232.5" cy="82.5" r="1.5"/><circle cx="247.5" cy="82.5" r="1.7"/><circle cx="262.5" cy="82.5" r="1.8"/><circle cx="277.5" cy="82.5" r="2"/><circle cx="292.5" cy="82.5" r="2.2"/><circle cx="307.5" cy="82.5" r="2.4"/><circle cx="322.5" cy="82.5" r="2.5"/><circle cx="187.5" cy="97.5" r="0.7"/><circle cx="202.5" cy="97.5" r="0.8"/><circle cx="217.5" cy="97.5" r="0.9"/><circle cx="232.5" cy="97.5" r="1"/><circle cx="247.5" cy="97.5" r="1.2"/><circle cx="262.5" cy="97.5" r="1.3"/><circle cx="277.5" cy="97.5" r="1.4"/><circle cx="292.5" cy="97.5" r="1.5"/><circle cx="307.5" cy="97.5" r="1.6"/><circle cx="322.5" cy="97.5" r="1.8"/><circle cx="262.5" cy="112.5" r="0.7"/><circle cx="277.5" cy="112.5" r="0.8"/><circle cx="292.5" cy="112.5" r="0.8"/><circle cx="307.5" cy="112.5" r="0.9"/><circle cx="322.5" cy="112.5" r="1"/></g></svg>
 <p class="eb">CH 14 · THE EIGHT STEPS</p>
 <h2 class="t">The eight steps</h2>
-<div class="host mt2" style="width:1664px;height:620px"><svg style="position:absolute;left:0;top:0" aria-label="Cycle runs clockwise" width="1290" height="620" viewBox="0 0 1290 620"><polygon points="1110,306 1110,312 1109,319 1109,325 1107,331 1106,337 1104,344 1102,350 1100,356 1097,362 1094,368 1091,374 1087,380 1083,386 1079,392 1074,398 1069,404 1064,409 1059,415 1053,421 1047,426 1041,431 1034,437 1027,442 1020,447 1013,452 1005,457 997,462 989,467 981,471 972,476 964,480 954,484 945,488 936,493 926,496 916,500 906,504 896,507 886,511 875,514 864,517 853,520 842,523 831,525 820,528 808,530 797,532 785,534 773,536 762,538 750,539 738,541 726,542 714,543 701,544 689,545 677,545 665,546 652,546 640,546 628,546 615,546 603,545 591,545 579,544 566,543 554,542 542,541 530,539 518,538 507,536 495,534 483,532 472,530 460,528 449,525 438,523 427,520 416,517 405,514 394,511 384,507 374,504 364,500 354,496 344,493 335,488 326,484 316,480 308,476 299,471 291,467 283,462 275,457 267,452 260,447 253,442 246,437 239,431 233,426 227,421 221,415 216,409 211,404 206,398 201,392 197,386 193,380 189,374 186,368 183,362 180,356 178,350 176,344 174,337 173,331 171,325 171,319 170,312 170,306 170,300 171,293 171,287 173,281 174,275 176,268 178,262 180,256 183,250 186,244 189,238 193,232 197,226 201,220 206,214 211,208 216,203 221,197 227,191 233,186 239,181 246,175 253,170 260,165 267,160 275,155 283,150 291,145 299,141 308,136 316,132 326,128 335,124 344,119 354,116 364,112 374,108 384,105 394,101 405,98 416,95 427,92 438,89 449,87 460,84 472,82 483,80 495,78 507,76 518,74 530,73 542,71 554,70 566,69 579,68 591,67 603,67 615,66 628,66 640,66 652,66 665,66 677,67 689,67 701,68 714,69 726,70 738,71 750,73 762,74 773,76 785,78 797,80 808,82 820,84 831,87 842,89 853,92 864,95 875,98 886,101 896,105 906,108 916,112 926,116 936,119 945,124 954,128 964,132 972,136 981,141 989,145 997,150 1005,155 1013,160 1020,165 1027,170 1034,175 1041,181 1047,186 1053,191 1059,197 1064,203 1069,208 1074,214 1079,220 1083,226 1087,232 1091,238 1094,244 1097,250 1100,256 1102,262 1104,268 1106,275 1107,281 1109,287 1109,293 1110,300" fill="none" stroke="#141414" stroke-width="5"/><polygon points="835,87 807,97 813,67" fill="#5B94FF" stroke="#141414" stroke-width="3"/><polygon points="1084,226 1056,216 1079,197" fill="#5B94FF" stroke="#141414" stroke-width="3"/><polygon points="1064,410 1069,380 1092,399" fill="#5B94FF" stroke="#141414" stroke-width="3"/><polygon points="805,531 827,511 833,540" fill="#5B94FF" stroke="#141414" stroke-width="3"/><polygon points="445,525 473,515 467,545" fill="#5B94FF" stroke="#141414" stroke-width="3"/><polygon points="196,386 224,396 201,415" fill="#5B94FF" stroke="#141414" stroke-width="3"/><polygon points="216,202 211,232 188,213" fill="#5B94FF" stroke="#141414" stroke-width="3"/><polygon points="475,81 453,101 447,72" fill="#5B94FF" stroke="#141414" stroke-width="3"/></svg><div class="nb irr" style="left:475px;top:6px;width:330px"><p class="nn" style="font-size:24px">1 · Citrate synthase</p><p class="ns2">oxaloacetate + acetyl-CoA → citrate</p></div><div class="nb" style="left:807px;top:86px;width:330px"><p class="nn" style="font-size:24px">2 · Aconitase</p><p class="ns2">citrate ⇌ isocitrate</p></div><div class="nb irr" style="left:945px;top:246px;width:330px"><p class="nn" style="font-size:24px">3 · Isocitrate dehydrogenase</p><p class="ns2">→ α-ketoglutarate + CO₂ + NADH</p></div><div class="nb irr" style="left:807px;top:411px;width:330px"><p class="nn" style="font-size:24px">4 · α-Ketoglutarate dehydrogenase</p><p class="ns2">→ succinyl-CoA + CO₂ + NADH</p></div><div class="nb" style="left:475px;top:486px;width:330px"><p class="nn" style="font-size:24px">5 · Succinyl-CoA synthetase</p><p class="ns2">→ succinate + GTP</p></div><div class="nb" style="left:143px;top:416px;width:330px"><p class="nn" style="font-size:24px">6 · Succinate dehydrogenase</p><p class="ns2">→ fumarate + QH₂</p></div><div class="nb" style="left:5px;top:256px;width:330px"><p class="nn" style="font-size:24px">7 · Fumarase</p><p class="ns2">+ H₂O → malate</p></div><div class="nb" style="left:143px;top:76px;width:330px"><p class="nn" style="font-size:24px">8 · Malate dehydrogenase</p><p class="ns2">→ oxaloacetate + NADH</p></div><div class="pin" style="left:470px;top:250px;width:340px;display:flex;flex-direction:column;align-items:center;gap:6px"><p class="h3" style="text-align:center">Citric acid cycle</p><p class="tx2" style="text-align:center">2 carbons in, 2 CO₂ out<br>runs twice per glucose</p></div><div class="pin card acc" style="left:1344px;top:20px;width:320px"><p class="lab">PER TURN</p><p class="rx">3 NADH<br>1 QH₂<br>1 GTP<br>2 CO₂</p></div><div class="pin card" style="left:1344px;top:330px;width:320px"><p class="lab">FILLED BOXES</p><p class="tx2">Steps 1, 3, 4: irreversible and regulated.</p></div></div>
-<div class="foot"><p class="fl">BIOC 3300 · FINAL REVIEW</p><div class="fr"><p class="fl">14 · CITRIC ACID CYCLE</p><div class="pg"></div></div></div>
+<div class="host mt2" style="width:1664px;height:640px"><svg style="position:absolute;left:0;top:0" width="1290" height="640" viewBox="0 0 1290 640" aria-label="The cycle runs clockwise"><line x1="818" y1="75" x2="930" y2="75" stroke="#141414" stroke-width="5"/><polygon points="952,75 930,88 930,62" fill="#5B94FF" stroke="#141414" stroke-width="3"/><line x1="1125" y1="158" x2="1125" y2="215" stroke="#141414" stroke-width="5"/><polygon points="1125,237 1112,215 1138,215" fill="#5B94FF" stroke="#141414" stroke-width="3"/><line x1="1125" y1="403" x2="1125" y2="460" stroke="#141414" stroke-width="5"/><polygon points="1125,482 1112,460 1138,460" fill="#5B94FF" stroke="#141414" stroke-width="3"/><line x1="952" y1="565" x2="840" y2="565" stroke="#141414" stroke-width="5"/><polygon points="818,565 840,552 840,578" fill="#5B94FF" stroke="#141414" stroke-width="3"/><line x1="472" y1="565" x2="360" y2="565" stroke="#141414" stroke-width="5"/><polygon points="338,565 360,552 360,578" fill="#5B94FF" stroke="#141414" stroke-width="3"/><line x1="165" y1="482" x2="165" y2="425" stroke="#141414" stroke-width="5"/><polygon points="165,403 178,425 152,425" fill="#5B94FF" stroke="#141414" stroke-width="3"/><line x1="165" y1="237" x2="165" y2="180" stroke="#141414" stroke-width="5"/><polygon points="165,158 178,180 152,180" fill="#5B94FF" stroke="#141414" stroke-width="3"/><line x1="338" y1="75" x2="450" y2="75" stroke="#141414" stroke-width="5"/><polygon points="472,75 450,88 450,62" fill="#5B94FF" stroke="#141414" stroke-width="3"/></svg><div class="nb irr" style="left:480px;top:0px;width:330px;height:150px"><p class="nn" style="font-size:24px">1 · Citrate synthase</p><p class="ns2" style="font-size:21px">oxaloacetate + acetyl-CoA → citrate</p></div><div class="nb" style="left:960px;top:0px;width:330px;height:150px"><p class="nn" style="font-size:24px">2 · Aconitase</p><p class="ns2" style="font-size:21px">citrate ⇌ isocitrate</p></div><div class="nb irr" style="left:960px;top:245px;width:330px;height:150px"><p class="nn" style="font-size:24px">3 · Isocitrate dehydrogenase</p><p class="ns2" style="font-size:21px">→ α-ketoglutarate + CO₂ + NADH</p></div><div class="nb irr" style="left:960px;top:490px;width:330px;height:150px"><p class="nn" style="font-size:24px">4 · α-Ketoglutarate dehydrogenase</p><p class="ns2" style="font-size:21px">→ succinyl-CoA + CO₂ + NADH</p></div><div class="nb" style="left:480px;top:490px;width:330px;height:150px"><p class="nn" style="font-size:24px">5 · Succinyl-CoA synthetase</p><p class="ns2" style="font-size:21px">→ succinate + GTP</p></div><div class="nb" style="left:0px;top:490px;width:330px;height:150px"><p class="nn" style="font-size:24px">6 · Succinate dehydrogenase</p><p class="ns2" style="font-size:21px">→ fumarate + QH₂</p></div><div class="nb" style="left:0px;top:245px;width:330px;height:150px"><p class="nn" style="font-size:24px">7 · Fumarase</p><p class="ns2" style="font-size:21px">+ H₂O → malate</p></div><div class="nb" style="left:0px;top:0px;width:330px;height:150px"><p class="nn" style="font-size:24px">8 · Malate dehydrogenase</p><p class="ns2" style="font-size:21px">→ oxaloacetate + NADH</p></div><div class="pin" style="left:480px;top:245px;width:330px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><p class="h3" style="text-align:center">Citric acid cycle</p><p class="tx2" style="text-align:center">2 carbons in, 2 CO₂ out<br>runs twice per glucose</p></div><div class="pin card acc" style="left:1344px;top:20px;width:320px"><p class="lab">PER TURN</p><p class="rx">3 NADH<br>1 QH₂<br>1 GTP<br>2 CO₂</p></div><div class="pin card" style="left:1344px;top:330px;width:320px"><p class="lab">FILLED BOXES</p><p class="tx2">Steps 1, 3, 4: irreversible and regulated.</p></div></div><div class="foot"><p class="fl">BIOC 3300 · FINAL REVIEW</p><div class="fr"><p class="fl">14 · CITRIC ACID CYCLE</p><div class="pg"></div></div></div>
 <aside>Mnemonic: Citrate Is Krebs’ Starting Substrate For Making Oxaloacetate. Carbons: 4 + 2 = 6, then 6, 5, 4, 4, 4, 4, 4.</aside>
 </section>
 
@@ -1361,7 +1385,7 @@ x-connector{display:block;position:relative;overflow:visible;border:0}
 </div>
 <div class="notes"><p class="nl">SPEAKER NOTES</p><p id="notesTxt"></p></div>
 <div class="pbar2"><button id="prev" aria-label="Previous slide">←</button><span id="pcount">1 / 1</span><button id="next" aria-label="Next slide">→</button>
-<span class="sp2"></span><button id="ovBtn">Slides</button><button id="mapBtn">Full map</button><button id="notesBtn">Notes</button><button id="fsBtn">Full screen</button></div>
+<span class="sp2"></span><button id="ovBtn">Slides</button><button id="mapBtn">Full map</button><button id="notesBtn">Notes</button><button id="fsBtn">Full screen</button><button id="edBtn">Edit slides</button></div>
 </main>
 
 <main id="guide" class="view" hidden>
@@ -1749,7 +1773,10 @@ Sum: glucose + ATP → glucose 6-phosphate + ADP: ΔG°′ = <b>−16.7 kJ/mol</
 </div>
 </main>
 </div>
+<script type="application/json" id="slide-edits">{"v":1,"slides":{}}</script>
 <script>
+const __PRISTINE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+const __ORIG = {}; document.querySelectorAll(".stage > section").forEach(s => { __ORIG[s.id] = s.innerHTML; });
 const PRACT = {"11": [{"t": "mc", "q": "Fructose is best described as a:", "o": ["Aldohexose", "Ketohexose", "Aldopentose", "Ketopentose"], "a": 1, "w": "Fructose has six carbons and a ketone at carbon 2."}, {"t": "mc", "q": "D-Glucose and D-galactose differ only in the configuration at carbon 4. They are:", "o": ["Enantiomers", "Anomers", "Epimers", "Constitutional isomers"], "a": 2, "w": "Stereoisomers that differ at exactly one chiral carbon are epimers."}, {"t": "mc", "q": "What determines whether a monosaccharide is D or L?", "o": ["The configuration of carbon 1", "The configuration of the chiral carbon farthest from the carbonyl", "Whether the anomeric OH points up or down", "The direction it rotates polarized light"], "a": 1, "w": "In a Fischer projection, OH on the right at the last chiral carbon (C5 of glucose) = D. Optical rotation does not define D/L."}, {"t": "mc", "q": "In a Haworth projection of a D-hexopyranose, the anomeric OH points down, opposite the CH₂OH. The anomer is:", "o": ["α", "β", "L", "Cannot tell"], "a": 0, "w": "Anomeric OH trans to the CH₂OH (down) = α."}, {"t": "mc", "q": "Which disaccharide is NOT a reducing sugar?", "o": ["Maltose", "Lactose", "Sucrose", "Cellobiose"], "a": 2, "w": "Sucrose joins glucose C1 to fructose C2 (α1→β2), so neither anomeric carbon is free."}, {"t": "mc", "q": "Why do humans digest starch but not cellulose?", "o": ["Cellulose contains fructose", "Cellulose has β(1→4) bonds that human enzymes can’t cleave", "Starch is branched and cellulose is not", "Cellulose is insoluble only in the stomach"], "a": 1, "w": "Amylases are specific for α linkages; cellulose is β(1→4)-linked glucose."}, {"t": "mc", "q": "An O-linked oligosaccharide is attached to a protein through which residue?", "o": ["Asparagine", "Serine or threonine", "Lysine", "Cysteine"], "a": 1, "w": "O-linked: hydroxyl of Ser/Thr. N-linked: amide N of Asn."}, {"t": "mc", "q": "Glycogen differs from amylopectin mainly in that glycogen:", "o": ["Uses β linkages", "Is unbranched", "Is more highly branched", "Contains galactose"], "a": 2, "w": "Glycogen branches about every 8–14 residues, giving many nonreducing ends for fast release."}, {"t": "sa", "q": "Draw (or describe) how linear D-glucose forms its cyclic pyranose form. Which carbon becomes the anomeric carbon, and what functional group is formed?", "w": "The C5 hydroxyl attacks the C1 aldehyde carbon, forming a six-membered ring. C1 becomes the anomeric carbon and the new group is a hemiacetal. Depending on the face attacked, the C1 OH is α (down) or β (up) in a Haworth projection."}, {"t": "sa", "q": "Explain why glucose solutions show mutarotation, and why β-D-glucopyranose is the major form (~64%) at equilibrium.", "w": "The hemiacetal ring opens to the linear aldehyde and recloses, interconverting α and β anomers until equilibrium. In the chair conformation of β-D-glucose every bulky substituent (OH and CH₂OH) is equatorial, which is the lowest-energy arrangement."}], "12": [{"t": "mc", "q": "Which statement describes catabolism?", "o": ["Builds polymers and uses ATP", "Breaks down molecules, releasing free energy and electrons", "Requires NADPH as the main electron donor", "Occurs only in the mitochondria"], "a": 1, "w": "Catabolic pathways degrade molecules, are mostly oxidative, and generate ATP, NADH and QH₂."}, {"t": "mc", "q": "Digestion of polymers into monomers occurs mainly by:", "o": ["Oxidation", "Phosphorolysis", "Hydrolysis", "Condensation"], "a": 2, "w": "Amylases, proteases and lipases are hydrolases."}, {"t": "mc", "q": "Intracellular proteins marked for destruction are degraded by:", "o": ["Lysosomal amylase", "The proteasome, after tagging with ubiquitin", "Lipoprotein lipase", "Glycogen phosphorylase"], "a": 1, "w": "A polyubiquitin chain targets proteins to the proteasome, which unfolds (ATP) and cleaves them."}, {"t": "mc", "q": "In the reaction NAD⁺ + 2e⁻ + H⁺ → NADH, NAD⁺ is:", "o": ["Oxidized; it is the reducing agent", "Reduced; it is the oxidizing agent", "Oxidized; it is the oxidizing agent", "Hydrolyzed"], "a": 1, "w": "Gaining electrons is reduction; the species that accepts electrons is the oxidizing agent."}, {"t": "mc", "q": "Glucose + Pi → glucose 6-phosphate (ΔG°′ = +13.8 kJ/mol) is coupled to ATP hydrolysis (ΔG°′ = −30.5 kJ/mol). The overall ΔG°′ is:", "o": ["+44.3 kJ/mol", "−44.3 kJ/mol", "−16.7 kJ/mol", "+16.7 kJ/mol"], "a": 2, "w": "Coupled reactions add: 13.8 + (−30.5) = −16.7 kJ/mol."}, {"t": "mc", "q": "Which is NOT a reason ATP hydrolysis is strongly exergonic?", "o": ["Relief of charge repulsion between phosphates", "Greater resonance stabilization of the products", "Better solvation of ADP and Pi", "ATP has an unusually weak covalent P–O bond that releases energy when broken"], "a": 3, "w": "Breaking bonds costs energy; the large −ΔG comes from the products being more stable (less repulsion, resonance, solvation)."}, {"t": "mc", "q": "A reaction has ΔG°′ = +5 kJ/mol but proceeds in the cell. The most likely reason is:", "o": ["The enzyme lowers ΔG°′", "Products are kept at low concentration, making ΔG negative", "The reaction is at equilibrium", "Temperature in cells is much higher than standard"], "a": 1, "w": "ΔG = ΔG°′ + RT ln Q; a small Q makes ΔG negative. Enzymes do not change ΔG."}, {"t": "mc", "q": "Metabolic pathways are usually regulated at:", "o": ["Near-equilibrium steps", "Steps with the largest negative ΔG", "The last step only", "Steps that use water"], "a": 1, "w": "Far-from-equilibrium (irreversible) steps set flux; near-equilibrium steps simply follow."}, {"t": "sa", "q": "Using Figure 12.10, describe the three stages of catabolism from polymers to CO₂, and where most NADH is generated.", "w": "1) Polymers are hydrolyzed to monomers. 2) Monomers are broken down to 2- and 3-carbon intermediates (glyceraldehyde 3-phosphate, pyruvate, acetyl-CoA). 3) These are fully oxidized to CO₂, mostly in the citric acid cycle, which generates most of the NADH (and QH₂); those reduced cofactors are reoxidized by oxidative phosphorylation to make ATP."}, {"t": "sa", "q": "Calculate ΔG at 37 °C (310 K) for a reaction with ΔG°′ = +7.5 kJ/mol when [product]/[reactant] = 0.01. (R = 8.314 J/mol·K)", "w": "ΔG = 7.5 kJ/mol + (0.008314)(310) ln(0.01) = 7.5 + 2.577 × (−4.605) = 7.5 − 11.9 ≈ −4.4 kJ/mol. The reaction proceeds forward under these conditions."}], "13": [{"t": "mc", "q": "Where does glycolysis occur?", "o": ["Mitochondrial matrix", "Cytosol", "Endoplasmic reticulum", "Inner mitochondrial membrane"], "a": 1, "w": "All ten glycolytic enzymes are cytosolic."}, {"t": "mc", "q": "Which enzyme catalyzes the committed step of glycolysis?", "o": ["Hexokinase", "Phosphoglucose isomerase", "Phosphofructokinase-1", "Pyruvate kinase"], "a": 2, "w": "Fructose 1,6-bisphosphate can only proceed through glycolysis; PFK-1 is the main control point."}, {"t": "mc", "q": "Match: dihydroxyacetone phosphate ⇌ glyceraldehyde 3-phosphate.", "o": ["Aldolase", "Triose phosphate isomerase", "Phosphoglycerate mutase", "Enolase"], "a": 1, "w": "Triose phosphate isomerase interconverts the two trioses."}, {"t": "mc", "q": "Which step produces NADH?", "o": ["Hexokinase", "Glyceraldehyde-3-phosphate dehydrogenase", "Phosphoglycerate kinase", "Pyruvate kinase"], "a": 1, "w": "GAPDH oxidizes the aldehyde and reduces NAD⁺ while adding inorganic phosphate."}, {"t": "mc", "q": "Which pair of steps makes ATP by substrate-level phosphorylation?", "o": ["Steps 1 and 3", "Steps 6 and 9", "Steps 7 and 10", "Steps 4 and 5"], "a": 2, "w": "Phosphoglycerate kinase (7) and pyruvate kinase (10) each run twice per glucose: 4 ATP."}, {"t": "mc", "q": "Why does an anaerobic muscle cell convert pyruvate to lactate?", "o": ["To make extra ATP", "To regenerate NAD⁺ so glyceraldehyde-3-P dehydrogenase can keep working", "To produce CO₂", "To make glucose"], "a": 1, "w": "Lactate dehydrogenase oxidizes NADH back to NAD⁺; no ATP is made."}, {"t": "mc", "q": "Which intermediate of gluconeogenesis is NOT an intermediate of glycolysis?", "o": ["Phosphoenolpyruvate", "Fructose 1,6-bisphosphate", "Oxaloacetate", "Glucose 6-phosphate"], "a": 2, "w": "Pyruvate → oxaloacetate → PEP bypasses pyruvate kinase."}, {"t": "mc", "q": "Fructose 2,6-bisphosphate:", "o": ["Activates phosphofructokinase-1 and inhibits fructose 1,6-bisphosphatase", "Inhibits both enzymes", "Is an intermediate of glycolysis", "Activates gluconeogenesis"], "a": 0, "w": "One signal pushes glycolysis on and gluconeogenesis off, preventing a futile cycle."}, {"t": "sa", "q": "Explain why triose phosphate isomerase is essential for glycolysis to yield net ATP, and why it is called ‘catalytically perfect’.", "w": "Aldolase gives one dihydroxyacetone phosphate and one glyceraldehyde 3-phosphate; only GAP continues. TPI converts DHAP to GAP so both halves yield ATP: 4 ATP made minus 2 invested = net 2. Without it, only 2 ATP would be made, netting zero. It is ‘perfect’ because kcat/KM (~10⁸–10⁹ M⁻¹s⁻¹) is at the diffusion limit: almost every encounter produces product."}, {"t": "sa", "q": "Write the general equations for glycogen synthesis and glycogen degradation, starting or ending at glucose 6-phosphate.", "w": "Synthesis: G6P → G1P; G1P + UTP → UDP-glucose + PPi; UDP-glucose + glycogen(n) → glycogen(n+1) + UDP. Degradation: glycogen(n) + Pi → glycogen(n−1) + G1P; G1P → G6P."}], "14": [{"t": "mc", "q": "The pyruvate dehydrogenase complex converts pyruvate to:", "o": ["Oxaloacetate", "Lactate", "Acetyl-CoA + CO₂", "Citrate"], "a": 2, "w": "Oxidative decarboxylation: pyruvate + CoA + NAD⁺ → acetyl-CoA + CO₂ + NADH."}, {"t": "mc", "q": "Which is NOT a cofactor of pyruvate dehydrogenase?", "o": ["Thiamine pyrophosphate", "Lipoamide", "Biotin", "FAD"], "a": 2, "w": "The five are TPP, lipoamide, CoA, FAD and NAD⁺. Biotin is used by carboxylases."}, {"t": "mc", "q": "Match: α-ketoglutarate → succinyl-CoA.", "o": ["Isocitrate dehydrogenase", "α-Ketoglutarate dehydrogenase", "Succinyl-CoA synthetase", "Aconitase"], "a": 1, "w": "An oxidative decarboxylation releasing CO₂ and NADH, like pyruvate dehydrogenase."}, {"t": "mc", "q": "Which step of the citric acid cycle produces GTP?", "o": ["Citrate synthase", "Succinyl-CoA synthetase", "Succinate dehydrogenase", "Malate dehydrogenase"], "a": 1, "w": "The thioester energy of succinyl-CoA drives substrate-level phosphorylation of GDP."}, {"t": "mc", "q": "How many NADH are produced per acetyl-CoA by the citric acid cycle?", "o": ["1", "2", "3", "4"], "a": 2, "w": "Isocitrate DH, α-KG DH and malate DH each make one NADH."}, {"t": "mc", "q": "Which enzyme is the main rate-limiting step, activated by ADP and Ca²⁺?", "o": ["Citrate synthase", "Isocitrate dehydrogenase", "Fumarase", "Malate dehydrogenase"], "a": 1, "w": "Isocitrate dehydrogenase is activated by ADP and Ca²⁺ and inhibited by ATP and NADH."}, {"t": "mc", "q": "Succinyl-CoA is a biosynthetic precursor for:", "o": ["Fatty acids", "Heme", "Glutamate", "Aspartate"], "a": 1, "w": "Succinyl-CoA → porphyrins (heme). Citrate → fatty acids; α-KG → glutamate; OAA → aspartate."}, {"t": "mc", "q": "Pyruvate carboxylase is called anaplerotic because it:", "o": ["Oxidizes acetyl-CoA", "Replenishes oxaloacetate", "Exports citrate", "Produces GTP"], "a": 1, "w": "It refills cycle intermediates drawn off for biosynthesis; acetyl-CoA activates it."}, {"t": "sa", "q": "Using ~2.5 ATP/NADH and ~1.5 ATP/QH₂, calculate the ATP yield from one glucose through glycolysis, pyruvate dehydrogenase and the citric acid cycle.", "w": "Glycolysis: 2 ATP + 2 NADH (5) = 7. PDH: 2 NADH = 5. Cycle (×2): 6 NADH (15) + 2 QH₂ (3) + 2 GTP (2) = 20. Total ≈ 32 ATP (30 if cytosolic NADH uses the glycerol phosphate shuttle)."}, {"t": "sa", "q": "Explain why acetyl-CoA from fatty acids cannot produce net glucose in animals.", "w": "Pyruvate dehydrogenase is irreversible, so acetyl-CoA can’t become pyruvate. In the cycle, the two carbons entering as acetyl-CoA are balanced by two CO₂ lost per turn, so there is no net gain of oxaloacetate to feed gluconeogenesis."}], "15": [{"t": "mc", "q": "Which complex does NOT pump protons?", "o": ["Complex I", "Complex II", "Complex III", "Complex IV"], "a": 1, "w": "Complex II (succinate dehydrogenase) passes electrons to Q without pumping."}, {"t": "mc", "q": "Which groups carry electrons in Complex I?", "o": ["Heme a and copper", "FMN and iron–sulfur clusters", "Cytochrome c only", "Biotin and lipoamide"], "a": 1, "w": "NADH → FMN → Fe–S clusters → ubiquinone."}, {"t": "mc", "q": "Which complex reduces O₂ to water?", "o": ["Complex I", "Complex II", "Complex III", "Complex IV"], "a": 3, "w": "Cytochrome c oxidase holds O₂ at heme a₃–Cu until four electrons arrive."}, {"t": "mc", "q": "Cytochrome c carries:", "o": ["Two electrons in the membrane core", "One electron on the outer face of the inner membrane", "Protons into the matrix", "ATP to the cytosol"], "a": 1, "w": "It is a peripheral protein shuttling single electrons from Complex III to IV."}, {"t": "mc", "q": "How many protons are pumped per NADH oxidized (I + III + IV)?", "o": ["4", "6", "10", "12"], "a": 2, "w": "4 + 4 + 2 = 10. Electrons from succinate (via Complex II) pump 6."}, {"t": "mc", "q": "What directly powers ATP synthase?", "o": ["Hydrolysis of GTP", "Electrons flowing through F₁", "Protons flowing down their gradient into the matrix", "Oxidation of NADH by F₀"], "a": 2, "w": "The proton-motive force drives rotation of the c-ring and γ stalk."}, {"t": "mc", "q": "In the binding change mechanism, energy from rotation is used mainly to:", "o": ["Form the phosphoanhydride bond", "Release tightly bound ATP from the catalytic site", "Pump ADP into the mitochondrion", "Reduce oxygen"], "a": 1, "w": "In the Tight state ATP forms with ΔG ≈ 0; rotation converts the site to Open to release ATP."}, {"t": "mc", "q": "Electrons flow spontaneously from NADH to O₂ because:", "o": ["NADH has a more positive reduction potential", "O₂ has a more positive reduction potential", "Both have equal potentials", "ATP is hydrolyzed"], "a": 1, "w": "Electrons move toward the more positive ε°′ (O₂/H₂O, +0.815 V vs NAD⁺/NADH, −0.315 V)."}, {"t": "sa", "q": "Calculate ΔG°′ for the oxidation of NADH by O₂. (ε°′ NAD⁺/NADH = −0.315 V; ε°′ ½O₂/H₂O = +0.815 V; F = 96.5 kJ/V·mol)", "w": "Δε°′ = 0.815 − (−0.315) = 1.13 V. ΔG°′ = −nFΔε°′ = −(2)(96.5)(1.13) ≈ −218 kJ/mol."}, {"t": "sa", "q": "Describe the two components of the proton-motive force and explain why electron transport and ATP synthesis are said to be coupled.", "w": "A chemical gradient (ΔpH: the intermembrane space is more acidic) and an electrical gradient (membrane potential: outside positive). Electron transport builds the gradient and ATP synthase uses it; if protons can’t flow back through ATP synthase, the gradient builds and electron transport slows. They are linked only through the gradient (chemiosmotic theory)."}], "17": [{"t": "mc", "q": "Which lipoprotein has the highest density?", "o": ["Chylomicron", "VLDL", "LDL", "HDL"], "a": 3, "w": "HDL is 40–55% protein; protein is denser than lipid."}, {"t": "mc", "q": "Which lipoprotein carries dietary triacylglycerols from the intestine?", "o": ["Chylomicrons", "VLDL", "LDL", "HDL"], "a": 0, "w": "Chylomicrons are 85–90% triacylglycerol."}, {"t": "mc", "q": "Fatty acid activation by acyl-CoA synthetase costs the equivalent of:", "o": ["1 ATP", "2 ATP", "3 ATP", "No ATP"], "a": 1, "w": "ATP → AMP + PPi, then PPi → 2 Pi: two phosphoanhydride bonds."}, {"t": "mc", "q": "Long-chain fatty acyl groups cross the inner mitochondrial membrane using:", "o": ["The malate–aspartate shuttle", "The carnitine shuttle", "Lipoprotein lipase", "Free diffusion as acyl-CoA"], "a": 1, "w": "The acyl group is transferred to carnitine, moved across, and returned to CoA."}, {"t": "mc", "q": "Which β-oxidation step produces NADH?", "o": ["Acyl-CoA dehydrogenase", "Enoyl-CoA hydratase", "3-Hydroxyacyl-CoA dehydrogenase", "Thiolase"], "a": 2, "w": "Step 3 oxidizes the hydroxyl to a ketone with NAD⁺. Step 1 uses FAD."}, {"t": "mc", "q": "How many rounds of β-oxidation does stearate (C18) require?", "o": ["7", "8", "9", "18"], "a": 1, "w": "Rounds = n/2 − 1 = 8, giving 9 acetyl-CoA."}, {"t": "mc", "q": "Unsaturated fatty acids yield less ATP than saturated ones of the same length because:", "o": ["They can’t be activated", "Enoyl-CoA isomerase bypasses acyl-CoA dehydrogenase, so less QH₂ is made", "They are oxidized only in peroxisomes", "They produce no acetyl-CoA"], "a": 1, "w": "The cis double bond already exists, so one FAD-dependent oxidation is skipped."}, {"t": "mc", "q": "Peroxisomal β-oxidation differs from mitochondrial because the first oxidation:", "o": ["Uses NADPH", "Transfers electrons to O₂, forming H₂O₂", "Releases propionyl-CoA", "Requires carnitine"], "a": 1, "w": "An oxidase passes electrons to O₂; no QH₂, so less ATP. Catalase removes H₂O₂."}, {"t": "sa", "q": "Calculate the ATP yield from complete oxidation of palmitate (C16). Use 1.5 ATP/QH₂, 2.5 ATP/NADH, 10 ATP/acetyl-CoA, and include activation.", "w": "7 rounds: 7 QH₂ (10.5) + 7 NADH (17.5); 8 acetyl-CoA × 10 = 80. Total 108 − 2 (activation) = 106 ATP."}, {"t": "sa", "q": "Why must phytanate (a branched fatty acid) be degraded in peroxisomes?", "w": "Its methyl branch on the β carbon blocks the normal mitochondrial β-oxidation enzymes. Peroxisomal enzymes remove one carbon first (α-oxidation), after which the shortened chain can be β-oxidized."}], "3": [{"t": "mc", "q": "Which bases are purines?", "o": ["Cytosine and thymine", "Adenine and guanine", "Uracil and cytosine", "Adenine and thymine"], "a": 1, "w": "Purines have two fused rings: A and G."}, {"t": "mc", "q": "A nucleoside consists of:", "o": ["Base + sugar + phosphate", "Base + sugar", "Sugar + phosphate", "Base + phosphate"], "a": 1, "w": "Add one or more phosphates to make a nucleotide."}, {"t": "mc", "q": "A phosphodiester bond in DNA links:", "o": ["The 2′-OH to the 5′-phosphate", "The 3′-OH of one nucleotide to the 5′-phosphate of the next", "Two bases across the helix", "The 1′ carbon to the base"], "a": 1, "w": "This gives strands 5′→3′ polarity."}, {"t": "mc", "q": "Which statement about B-DNA is FALSE?", "o": ["The strands are antiparallel", "It is a right-handed helix", "Bases are on the outside of the helix", "It has major and minor grooves"], "a": 2, "w": "The sugar–phosphate backbone is outside; bases are stacked inside."}, {"t": "mc", "q": "Which DNA would have the highest melting temperature?", "o": ["20% G–C", "40% G–C", "60% G–C", "All are equal"], "a": 2, "w": "G–C pairs have three hydrogen bonds and stack more strongly."}, {"t": "mc", "q": "Compared with DNA, RNA:", "o": ["Has deoxyribose and thymine", "Is more resistant to hydrolysis", "Has a 2′-OH and uracil, and is usually single-stranded", "Cannot form base pairs"], "a": 2, "w": "The 2′-OH makes RNA easier to hydrolyze; RNA folds via intramolecular base pairs."}, {"t": "mc", "q": "In PCR, the annealing step:", "o": ["Separates the two strands", "Lets primers bind to complementary sequences", "Extends primers with DNA polymerase", "Cuts DNA at specific sites"], "a": 1, "w": "Denature (heat), anneal (cool), extend (heat-stable polymerase)."}, {"t": "mc", "q": "In pyrosequencing, a nucleotide is detected because its incorporation releases:", "o": ["A fluorescent dye", "Pyrophosphate, converted into light", "A proton", "A radioactive label"], "a": 1, "w": "PPi → ATP → luciferase light; one dNTP is added at a time."}, {"t": "sa", "q": "What does CRISPR–Cas9 do, how does it find its target, and why is it useful?", "w": "Cas9 is a nuclease that makes a double-strand break in DNA. A guide RNA base-pairs with the matching target sequence to direct it there. The cell’s repair of the break can disrupt (knock out) the gene or, with a template, introduce a specific change, so it is used to edit genes."}, {"t": "sa", "q": "Most of the human genome does not code for protein. Name three kinds of sequence that make up the rest.", "w": "Introns; regulatory sequences (promoters, enhancers); repetitive sequences (e.g., transposable elements); genes for noncoding RNAs (rRNA, tRNA, miRNA, etc.)."}], "20": [{"t": "mc", "q": "Replication is semiconservative, meaning:", "o": ["Both parental strands stay together", "Each daughter helix has one parental and one new strand", "Half the genome is copied", "Only the leading strand is copied"], "a": 1, "w": "Shown by Meselson and Stahl."}, {"t": "mc", "q": "Which enzyme unwinds the parental DNA at the fork?", "o": ["Primase", "Helicase", "Ligase", "Topoisomerase"], "a": 1, "w": "Helicase is a hexameric ring that separates the strands; topoisomerase relieves the overwinding it causes."}, {"t": "mc", "q": "Okazaki fragments are made because:", "o": ["DNA polymerase can only synthesize 5′→3′ and the strands are antiparallel", "Helicase works in short bursts", "Primase is slow", "Ligase cuts the lagging strand"], "a": 0, "w": "The lagging strand is made discontinuously in the direction opposite fork movement."}, {"t": "mc", "q": "Which E. coli enzyme removes RNA primers and fills the gaps with DNA?", "o": ["DNA polymerase III", "DNA polymerase I", "Primase", "DNA ligase"], "a": 1, "w": "Pol I’s 5′→3′ exonuclease removes RNA; ligase then seals the nick."}, {"t": "mc", "q": "In the polymerase reaction, the nucleophile is:", "o": ["The α-phosphate of the dNTP", "The 3′-OH of the primer strand", "Pyrophosphate", "Mg²⁺"], "a": 1, "w": "The 3′-OH attacks the α-phosphate; PPi leaves. Two Mg²⁺ ions assist."}, {"t": "mc", "q": "Proofreading by DNA polymerase uses a:", "o": ["5′→3′ exonuclease", "3′→5′ exonuclease", "Glycosylase", "Helicase"], "a": 1, "w": "It removes a mismatched nucleotide from the 3′ end just added."}, {"t": "mc", "q": "Telomerase is best described as:", "o": ["A DNA polymerase that needs a primer from primase", "A reverse transcriptase carrying its own RNA template", "A nuclease that trims chromosome ends", "A ligase"], "a": 1, "w": "It adds repeats (TTAGGG in humans) to the 3′ end."}, {"t": "mc", "q": "UV light most commonly causes:", "o": ["8-Oxoguanine", "Thymine dimers", "Methylated guanine", "Double-strand breaks only"], "a": 1, "w": "Adjacent thymines become covalently linked, distorting the helix; repaired by nucleotide excision repair."}, {"t": "sa", "q": "Compare base excision repair and nucleotide excision repair.", "w": "BER fixes a single damaged base: a glycosylase removes the base, an endonuclease cuts the backbone at the abasic site, polymerase inserts one nucleotide, ligase seals. NER fixes bulky helix-distorting lesions (thymine dimers): a stretch of nucleotides containing the damage is excised, polymerase fills the gap, ligase seals. Both use the undamaged strand as template."}, {"t": "sa", "q": "Describe nucleosome structure and contrast heterochromatin with euchromatin.", "w": "A nucleosome core is about 146 bp of DNA wrapped around a histone octamer (two each of H2A, H2B, H3, H4); positive histones bind the negative backbone. Heterochromatin is tightly condensed and transcriptionally inactive; euchromatin is more open and actively transcribed."}], "21": [{"t": "mc", "q": "Unlike DNA polymerase, RNA polymerase:", "o": ["Synthesizes 3′→5′", "Does not need a primer", "Uses dNTPs", "Copies both strands of a gene"], "a": 1, "w": "RNA polymerase starts chains de novo at a promoter."}, {"t": "mc", "q": "Where does RNA polymerase bind to start transcription?", "o": ["Terminator", "Promoter", "Origin of replication", "Start codon"], "a": 1, "w": "In bacteria the sigma factor recognizes the promoter."}, {"t": "mc", "q": "Eukaryotic RNA polymerase II transcribes:", "o": ["rRNA", "tRNA", "mRNA", "DNA"], "a": 2, "w": "Pol I: rRNA; Pol II: mRNA; Pol III: tRNA."}, {"t": "mc", "q": "Which is NOT part of eukaryotic mRNA processing?", "o": ["Adding a 5′ cap", "Adding a poly(A) tail", "Splicing out introns", "Adding an RNA primer"], "a": 3, "w": "Primers belong to DNA replication."}, {"t": "mc", "q": "How many codons specify amino acids?", "o": ["20", "61", "64", "3"], "a": 1, "w": "64 codons minus 3 stop codons = 61."}, {"t": "mc", "q": "The anticodon is found on:", "o": ["mRNA", "tRNA", "rRNA", "The ribosome’s A site protein"], "a": 1, "w": "It base-pairs antiparallel with the mRNA codon."}, {"t": "mc", "q": "Aminoacyl-tRNA synthetases:", "o": ["Form peptide bonds", "Attach the correct amino acid to tRNA using ATP", "Move the ribosome along mRNA", "Recognize stop codons"], "a": 1, "w": "Two steps: aminoacyl-AMP, then transfer to the tRNA’s 3′ end."}, {"t": "mc", "q": "The peptidyl transferase activity of the ribosome is carried out by:", "o": ["A protein in the small subunit", "rRNA in the large subunit", "Elongation factor G", "tRNA"], "a": 1, "w": "The ribosome is a ribozyme."}, {"t": "sa", "q": "List the three tRNA-binding sites of the ribosome and what occupies each during elongation.", "w": "A site: the incoming aminoacyl-tRNA. P site: the peptidyl-tRNA holding the growing chain. E site: the deacylated tRNA about to exit."}, {"t": "sa", "q": "Outline initiation, elongation and termination of translation.", "w": "Initiation: the small subunit, mRNA and initiator Met-tRNA assemble at AUG, then the large subunit joins. Elongation: an aminoacyl-tRNA enters the A site, peptidyl transferase moves the chain onto it, and the ribosome translocates one codon (GTP-dependent factors). Termination: a stop codon in the A site binds a release factor and the polypeptide is released."}]};
 const PCH = [["11", "Carbohydrates", "ka"], ["12", "Metabolism", "ka"], ["13", "Glucose", "kb"], ["14", "Citric acid cycle", "kc"], ["15", "Oxidative phos.", "kd"], ["17", "Lipids", "ke"], ["3", "Nucleic acids", "kg"], ["20", "Replication & repair", "kh"], ["21", "Transcription & translation", "ki"]];
 /* ===== Interactive pathway map ===== */
@@ -1803,11 +1830,13 @@ const N = {
    g regulators [sign, name, nodeId?], gb per-pathway regulators, v waypoints, pts explicit points, s preferred label side, thru node drawn over the arrow */
 const E = [
  {id:'hk', f:'glucose', t:'g6p', p:{glycolysis:1, gng:-1, glycogenolysis:-1}, e:'Hexokinase', eb:{gng:'Glucose 6-phosphatase', glycogenolysis:'Glucose 6-phosphatase'},
+  rb:{gng:'Glucose 6-phosphate + H₂O → glucose + Pi (liver and kidney ER)', glycogenolysis:'Glucose 6-phosphate + H₂O → glucose + Pi (liver and kidney ER)'},
   r:'Glucose + ATP → glucose 6-phosphate + ADP', n:'Step 1, irreversible. The phosphate traps glucose (transporters can’t carry it back out) and keeps free glucose low so more flows in. Running backward needs glucose 6-phosphatase (liver and kidney ER only).',
   g:[['−','glucose 6-phosphate','g6p']]},
  {id:'pgi', f:'g6p', t:'f6p', p:{glycolysis:1, gng:-1}, e:'Phosphoglucose isomerase', r:'Glucose 6-phosphate ⇌ fructose 6-phosphate',
   n:'Step 2, near equilibrium. Moves the C=O from carbon 1 to carbon 2, freeing carbon 1 for a phosphate and setting up an even 3 + 3 split.'},
  {id:'pfk', f:'f6p', t:'f16bp', p:{glycolysis:1, gng:-1}, e:'Phosphofructokinase-1', eb:{gng:'Fructose 1,6-bisphosphatase'},
+  rb:{gng:'Fructose 1,6-bisphosphate + H₂O → fructose 6-phosphate + Pi'},
   r:'Fructose 6-phosphate + ATP → fructose 1,6-bisphosphate + ADP', n:'Step 3: the committed, rate-limiting step. Fructose 1,6-bisphosphate can only go down glycolysis. Gluconeogenesis bypasses it with fructose 1,6-bisphosphatase, which is regulated the opposite way.',
   g:[['+','AMP'],['+','ADP'],['+','fructose 2,6-bisphosphate'],['−','ATP'],['−','citrate','citc'],['−','H⁺']],
   gb:{gng:[['−','AMP'],['−','fructose 2,6-bisphosphate'],['+','citrate','citc']]}},
@@ -2346,14 +2375,29 @@ function fit(animate=true){
   requestAnimationFrame(stepF);
 }
 
-function showInfo(html){ if (M.info) M.info.innerHTML = html; }
+function showInfo(html){ if (M.info) { M.info.innerHTML = html; M.info.scrollTop = 0; } }
+const regHtml = regs => regs.length ? `<p class="ireg">${regs.map(g => `<span class="${g[0]==='+'?'rp':'rm'}">${esc(g[0]+' '+g[1])}</span>`).join(' ')}</p>` : '';
+/* one block per enzyme: which pathway(s) use it, its own reaction and its own regulators */
 function edgeInfo(id){
   const ed = E.find(e => e.id === id); if (!ed) return;
-  const pws = Object.keys(ed.p).map(k => `<span class="pwtag" style="--c:${PWC[k].c}">${esc(PWC[k].name)}${ed.p[k]<0?' (reverse)':''}</span>`).join(' ');
-  const enz = ed.eb ? [ed.e, ...new Set(Object.values(ed.eb))].join(' / ') : ed.e;
-  const regs = [...(ed.g||[]), ...Object.values(ed.gb||{}).flat()];
-  const rh = regs.length ? `<p class="ireg">${regs.map(g => `<span class="${g[0]==='+'?'rp':'rm'}">${esc(g[0]+' '+g[1])}</span>`).join(' ')}</p>` : '';
-  showInfo(`<p class="ih">${esc(enz)}</p><p class="ir">${esc(ed.r)}</p><p class="in">${esc(ed.n)}</p>${rh}<p class="ipw">${pws}</p>`);
+  const groups = [];
+  for (const k of Object.keys(ed.p)) {
+    const name = (ed.eb && ed.eb[k]) || ed.e;
+    let g = groups.find(x => x.name === name);
+    if (!g) groups.push(g = {name, pws:[], regs:[], r:(ed.rb && ed.rb[k]) || ed.r});
+    g.pws.push(k);
+    for (const r of regsFor(ed, k)) if (!g.regs.some(x => x[0] === r[0] && x[1] === r[1])) g.regs.push(r);
+  }
+  const tag = k => `<span class="pwtag" style="--c:${PWC[k].c}">${esc(PWC[k].name)}${ed.p[k] < 0 && !(ed.eb && ed.eb[k]) ? ' (reverse)' : ''}</span>`;
+  let h = `<p class="ih">${esc(groups.map(g => g.name).join(' / '))}</p>`;
+  if (groups.length === 1) {
+    const g = groups[0];
+    h += `<p class="ir">${esc(g.r)}</p><p class="in">${esc(ed.n)}</p>${regHtml(g.regs)}<p class="ipw">${g.pws.map(tag).join(' ')}</p>`;
+  } else {
+    for (const g of groups) h += `<div class="idir" style="--c:${PWC[g.pws[0]].c}"><p class="ipw">${g.pws.map(tag).join(' ')}</p><p class="ih2">${esc(g.name)}</p><p class="ir">${esc(g.r)}</p>${g.regs.length ? regHtml(g.regs) : '<p class="in">No regulators shown on this map.</p>'}</div>`;
+    h += `<p class="in">${esc(ed.n)}</p>`;
+  }
+  showInfo(h);
 }
 function nodeInfo(id){
   if (CXINFO[id]) { const [a, b, c] = CXINFO[id]; showInfo(`<p class="ih">${esc(a)}</p><p class="ir">${esc(b)}</p><p class="in">${esc(c)}</p>`); return; }
@@ -2494,6 +2538,11 @@ function drawConnectors(root){
       const C = {tl:[0,0], tr:[w,0], bl:[0,h], br:[w,h]}, O = {tl:'br', tr:'bl', bl:'tr', br:'tl'};
       pts = [C[f], C[O[f]]];
     }
+    if (!el.hasAttribute('x1')) { /* stop short of the box the arrow points into, so its head is never covered */
+      const a = pts[pts.length-2], z = pts[pts.length-1], dx0 = z[0]-a[0], dy0 = z[1]-a[1], L0 = Math.hypot(dx0, dy0) || 1;
+      pts[pts.length-1] = [z[0] - dx0/L0*6, z[1] - dy0/L0*6];
+      pts[0] = [pts[0][0] + dx0/L0*4, pts[0][1] + dy0/L0*4];
+    }
     const last = pts[pts.length-1], prev = pts[pts.length-2];
     const dx = last[0]-prev[0], dy = last[1]-prev[1], L = Math.hypot(dx,dy)||1;
     const trimmed = pts.slice(0,-1).concat([[last[0]-dx/L*sw*2.5, last[1]-dy/L*sw*2.5]]);
@@ -2545,7 +2594,7 @@ document.getElementById('ovList').addEventListener('click', e => { const b = e.t
 document.getElementById('ovBtn').onclick = () => { ov.hidden = !ov.hidden; };
 document.getElementById('ovClose').onclick = () => { ov.hidden = true; };
 document.addEventListener('keydown', e => {
-  if (view !== 'present' || e.target.closest('input, textarea, select')) return;
+  if (view !== 'present' || e.target.isContentEditable || e.target.closest('input, textarea, select')) return;
   if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); go(cur+1); }
   else if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); go(cur-1); }
   else if (e.key === 'Home') go(0);
@@ -2658,6 +2707,260 @@ renderPractice();
 
 /* start */
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (M.svg && M.svg.isConnected) renderMap(); });
+
+/* ===== slide editor: change text, remove items, add text boxes and images =====
+   Edits are saved in this browser (IndexedDB). "Save site file" downloads index.html with the edits built in,
+   ready to upload to GitHub so everyone sees them. */
+const ED = (() => {
+  const KEY = 'bioc3300-slide-edits-v1';
+  let edits = {v:1, slides:{}};
+  try { const e = JSON.parse(document.getElementById('slide-edits').textContent || '{}'); if (e && e.slides) edits = e; } catch(e) {}
+  let on = false, sel = null, typing = null;
+  const undo = {};
+  const bar = document.getElementById('edbar'), stat = document.getElementById('edStat');
+  const fileIn = document.getElementById('edFile');
+
+  /* ---------- storage ---------- */
+  function idb(){ return new Promise((res, rej) => { try { const r = indexedDB.open('bioc3300', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e) { rej(e); } }); }
+  async function loadLocal(){
+    try { const db = await idb(); return await new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(KEY); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); }
+    catch(e) { try { return JSON.parse(localStorage.getItem(KEY)); } catch(e2) { return null; } }
+  }
+  let saveT = 0;
+  function save(){
+    clearTimeout(saveT);
+    saveT = setTimeout(async () => {
+      const data = JSON.parse(JSON.stringify(edits));
+      try { const db = await idb(); await new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(data, KEY); t.oncomplete = res; t.onerror = () => rej(t.error); }); note('Saved in this browser'); }
+      catch(e) { try { localStorage.setItem(KEY, JSON.stringify(data)); note('Saved in this browser'); } catch(e2) { note('Could not save in this browser (storage full?)'); } }
+    }, 300);
+  }
+  function note(t){ if (stat) stat.textContent = t; }
+
+  /* ---------- ids and applying edits ---------- */
+  const secById = id => document.getElementById(id);
+  function slideOf(el){ return el && el.closest('.stage > section'); }
+  function skip(el){
+    if (el.closest('.mmap, .mctlh, .minfoh, aside, .ue-item')) return true;
+    if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') return true;
+    if (el.closest('x-connector') && el.tagName !== 'X-CONNECTOR') return true;
+    return false;
+  }
+  function assignIds(s){ let i = 0; s.querySelectorAll('*').forEach(el => { if (!skip(el)) el.dataset.eid = s.id + ':' + (i++); }); }
+  const byEid = (s, eid) => s.querySelector(`[data-eid="${CSS.escape(eid)}"]`);
+  function slideEd(id, make){ if (!edits.slides[id] && make) edits.slides[id] = {text:{}, size:{}, hide:[], add:[]}; return edits.slides[id]; }
+  function makeItem(it){
+    const d = document.createElement('div'); d.className = 'ue-item ue-' + it.type; d.dataset.uid = it.id;
+    d.style.cssText = `left:${it.x}px;top:${it.y}px;width:${it.w}px;${it.type === 'img' ? `height:${it.h}px` : `min-height:${it.h}px`}`;
+    if (it.type === 'img') { const im = document.createElement('img'); im.src = it.src; im.alt = it.alt || 'Added image'; d.appendChild(im); }
+    else { const t = document.createElement('div'); t.className = 'ue-tx'; t.style.fontSize = (it.fs || 30) + 'px'; t.innerHTML = it.html || 'New text'; d.appendChild(t); }
+    d.insertAdjacentHTML('beforeend', '<span class="ue-drag" title="Drag to move">⠿ move</span><span class="ue-size" title="Drag to resize"></span>');
+    return d;
+  }
+  function applyTo(s){
+    const e = edits.slides[s.id]; if (!e) return;
+    for (const [eid, html] of Object.entries(e.text || {})) { const el = byEid(s, eid); if (el) el.innerHTML = html; }
+    for (const [eid, px] of Object.entries(e.size || {})) { const el = byEid(s, eid); if (el) el.style.fontSize = px + 'px'; }
+    for (const eid of e.hide || []) { const el = byEid(s, eid); if (el) el.classList.add('ue-hidden'); }
+    for (const it of e.add || []) s.appendChild(makeItem(it));
+  }
+  /* rebuild one slide from its original markup, then re-apply its edits */
+  function rerender(s){
+    if (!s) return;
+    s.innerHTML = __ORIG[s.id];
+    const pg = s.querySelector('.pg'); if (pg) pg.dataset.n = slides.indexOf(s) + 1;
+    assignIds(s); applyTo(s);
+    if (s.classList.contains('on')) go(slides.indexOf(s), false);
+    if (on) markEditable(s);
+    sel = null;
+  }
+  function markEditable(s){ s.querySelectorAll('.ue-item .ue-tx').forEach(t => t.contentEditable = on ? 'true' : 'false'); }
+
+  /* ---------- selection and editing ---------- */
+  const hasText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+  function select(el){
+    document.querySelectorAll('.ue-sel').forEach(x => x.classList.remove('ue-sel'));
+    sel = el; if (el) el.classList.add('ue-sel');
+    const kind = !el ? 'Click any text to edit it, or select a box to remove it.' : el.classList.contains('ue-item') ? 'Added item selected: drag ⠿ to move, the corner to resize.' : hasText(el) ? 'Editing text. Click outside to finish.' : 'Selected. Remove it, or use Parent to select the box around it.';
+    note(kind);
+  }
+  function pushUndo(id){ (undo[id] = undo[id] || []).push(JSON.stringify(edits.slides[id] || null)); if (undo[id].length > 50) undo[id].shift(); }
+  function finishTyping(){
+    if (!typing) return;
+    const el = typing; typing = null; el.contentEditable = 'false';
+    const s = slideOf(el); if (!s) return;
+    const e = slideEd(s.id, true);
+    if (el.dataset.eid) { e.text[el.dataset.eid] = el.innerHTML; }
+    save();
+  }
+  document.addEventListener('click', ev => {
+    if (!on || view !== 'present') return;
+    if (ev.target.closest('#edbar, .pbar2, .notes, .overview')) return;
+    const s = slideOf(ev.target); if (!s || !s.classList.contains('on')) return;
+    if (ev.target.closest('.mmap, .mctlh, .minfoh')) return; /* the map keeps working while editing */
+    ev.preventDefault(); ev.stopPropagation();
+    const item = ev.target.closest('.ue-item');
+    if (item) { if (typing && typing !== item) finishTyping(); select(item); return; }
+    const el = ev.target.closest('[data-eid]');
+    if (typing && typing !== el) finishTyping();
+    if (!el) { select(null); return; }
+    select(el);
+    if (hasText(el) && el.tagName !== 'X-CONNECTOR') {
+      pushUndo(s.id);
+      el.contentEditable = 'true'; typing = el; el.focus();
+    }
+  }, true);
+  /* text items save as you type */
+  document.addEventListener('input', ev => {
+    if (!on) return;
+    const tx = ev.target.closest && ev.target.closest('.ue-tx'); if (!tx) return;
+    const item = tx.closest('.ue-item'), s = slideOf(item), e = slideEd(s.id, true);
+    const it = e.add.find(a => a.id === item.dataset.uid); if (it) { it.html = tx.innerHTML; save(); }
+  });
+  /* paste: plain text into text, images become new image items */
+  document.addEventListener('paste', ev => {
+    if (!on || view !== 'present') return;
+    const files = [...(ev.clipboardData?.files || [])].filter(f => f.type.startsWith('image/'));
+    if (files.length) { ev.preventDefault(); addImage(files[0]); return; }
+    if (ev.target.isContentEditable) { ev.preventDefault(); const t = ev.clipboardData.getData('text/plain'); document.execCommand('insertText', false, t); }
+  });
+
+  /* ---------- actions ---------- */
+  const curSlide = () => slides[cur];
+  function addText(){
+    const s = curSlide(), e = slideEd(s.id, true); pushUndo(s.id);
+    e.add.push({id:'t' + Date.now(), type:'text', x:760, y:460, w:520, h:60, fs:30, html:'New text'});
+    rerender(s); save(); note('Text box added. Click it to type; drag ⠿ to move.');
+  }
+  function addImage(file){
+    const rd = new FileReader();
+    rd.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        let src = c.toDataURL('image/webp', 0.86); if (!src.startsWith('data:image/webp')) src = c.toDataURL('image/jpeg', 0.86);
+        if (file.type === 'image/png' || file.type === 'image/gif') src = c.toDataURL('image/png').length < src.length * 1.6 ? c.toDataURL('image/png') : src;
+        const s = curSlide(), e = slideEd(s.id, true); pushUndo(s.id);
+        const w = Math.min(700, c.width), h = Math.round(w * c.height / c.width);
+        e.add.push({id:'i' + Date.now(), type:'img', x:Math.round(960 - w/2), y:Math.round(Math.max(140, 560 - h/2)), w, h, src, alt:file.name || 'Added image'});
+        rerender(s); save(); note('Image added. Drag ⠿ to move, the corner to resize.');
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+  function removeSel(){
+    if (!sel) { note('Select something first.'); return; }
+    const s = slideOf(sel), e = slideEd(s.id, true); pushUndo(s.id);
+    if (sel.classList.contains('ue-item')) e.add = e.add.filter(a => a.id !== sel.dataset.uid);
+    else if (sel.dataset.eid) { if (!e.hide.includes(sel.dataset.eid)) e.hide.push(sel.dataset.eid); }
+    typing = null; rerender(s); save(); note('Removed. Undo brings it back.');
+  }
+  function parentSel(){
+    if (!sel || sel.classList.contains('ue-item')) return;
+    finishTyping();
+    let p = sel.parentElement; while (p && !p.dataset.eid && !p.matches('.stage > section')) p = p.parentElement;
+    if (p && p.dataset.eid) select(p);
+  }
+  function size(d){
+    if (!sel) { note('Select some text first.'); return; }
+    const s = slideOf(sel), e = slideEd(s.id, true); pushUndo(s.id);
+    if (sel.classList.contains('ue-item')) { const it = e.add.find(a => a.id === sel.dataset.uid); if (it && it.type === 'text') { it.fs = Math.max(12, Math.min(140, (it.fs || 30) + d * 2)); const t = sel.querySelector('.ue-tx'); t.style.fontSize = it.fs + 'px'; } }
+    else if (sel.dataset.eid) { const now = parseFloat(getComputedStyle(sel).fontSize) || 24; const px = Math.max(10, Math.min(160, now + d * 2)); e.size[sel.dataset.eid] = px; sel.style.fontSize = px + 'px'; }
+    save();
+  }
+  function doUndo(){
+    finishTyping();
+    const s = curSlide(), st = undo[s.id];
+    if (!st || !st.length) { note('Nothing to undo on this slide.'); return; }
+    const prev = JSON.parse(st.pop()); if (prev) edits.slides[s.id] = prev; else delete edits.slides[s.id];
+    rerender(s); save(); note('Undone.');
+  }
+  function resetSlide(){
+    finishTyping();
+    const s = curSlide(); if (!edits.slides[s.id]) { note('This slide has no edits.'); return; }
+    pushUndo(s.id); delete edits.slides[s.id]; rerender(s); save(); note('Slide reset to the original. Undo brings your edits back.');
+  }
+  function resetAll(){
+    finishTyping();
+    if (!confirm('Remove every edit on every slide? This cannot be undone.')) return;
+    const touched = Object.keys(edits.slides); edits = {v:1, slides:{}};
+    touched.forEach(id => rerender(secById(id))); save(); note('All edits removed.');
+  }
+  function exportSite(){
+    finishTyping();
+    const json = JSON.stringify(edits).replace(/</g, '\\u003c');
+    const html = __PRISTINE.replace(/(<script type="application\/json" id="slide-edits">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
+    const url = URL.createObjectURL(new Blob([html], {type:'text/html'}));
+    const a = document.createElement('a'); a.href = url; a.download = 'index.html'; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+    note('Downloaded index.html. Upload it to your GitHub repo to publish these edits.');
+  }
+  function toggle(force){
+    on = force === undefined ? !on : force;
+    document.body.classList.toggle('editing', on);
+    bar.hidden = !on;
+    document.getElementById('edBtn').textContent = on ? 'Done editing' : 'Edit slides';
+    document.querySelectorAll('.stage > section').forEach(markEditable);
+    if (!on) { finishTyping(); select(null); }
+    else note('Click any text to edit it, or select a box to remove it.');
+  }
+
+  /* ---------- drag and resize added items ---------- */
+  let drag = null;
+  document.addEventListener('pointerdown', ev => {
+    if (!on) return;
+    const h = ev.target.closest('.ue-drag, .ue-size'); if (!h) return;
+    const item = h.closest('.ue-item'), s = slideOf(item), e = slideEd(s.id, true), it = e.add.find(a => a.id === item.dataset.uid);
+    if (!it) return;
+    ev.preventDefault(); pushUndo(s.id); select(item);
+    const k = stage.getBoundingClientRect().width / 1920;
+    drag = {item, it, k, mode: h.classList.contains('ue-size') ? 'size' : 'move', x:ev.clientX, y:ev.clientY, o:{...it}};
+    h.setPointerCapture && h.setPointerCapture(ev.pointerId);
+  });
+  document.addEventListener('pointermove', ev => {
+    if (!drag) return;
+    const dx = (ev.clientX - drag.x) / drag.k, dy = (ev.clientY - drag.y) / drag.k, it = drag.it, o = drag.o;
+    if (drag.mode === 'move') { it.x = Math.round(Math.max(-o.w + 40, Math.min(1880, o.x + dx))); it.y = Math.round(Math.max(0, Math.min(1040, o.y + dy))); }
+    else {
+      it.w = Math.round(Math.max(60, o.w + dx));
+      it.h = Math.round(Math.max(30, it.type === 'img' ? it.w * o.h / o.w : o.h + dy));
+    }
+    const st = drag.item.style; st.left = it.x + 'px'; st.top = it.y + 'px'; st.width = it.w + 'px'; if (it.type === 'img') st.height = it.h + 'px'; else st.minHeight = it.h + 'px';
+  });
+  document.addEventListener('pointerup', () => { if (drag) { drag = null; save(); } });
+
+  /* ---------- keys ---------- */
+  document.addEventListener('keydown', ev => {
+    if (!on) return;
+    if (ev.key === 'Escape') { finishTyping(); select(null); return; }
+    if (ev.target.isContentEditable) return;
+    if ((ev.key === 'Delete' || ev.key === 'Backspace') && sel) { ev.preventDefault(); removeSel(); }
+    if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'z') { ev.preventDefault(); doUndo(); }
+  });
+
+  /* ---------- toolbar ---------- */
+  bar.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    ({addText, addImg:() => fileIn.click(), smaller:() => size(-1), bigger:() => size(1), remove:removeSel, parent:parentSel, undo:doUndo, resetSlide, resetAll, save:exportSite, done:() => toggle(false)})[b.dataset.ed]?.();
+  });
+  bar.addEventListener('mousedown', ev => { if (ev.target.closest('button')) ev.preventDefault(); }); /* keep the text caret while clicking buttons */
+  fileIn.addEventListener('change', () => { if (fileIn.files[0]) addImage(fileIn.files[0]); fileIn.value = ''; });
+  document.getElementById('edBtn').onclick = () => toggle();
+
+  /* ---------- start: built-in edits now, this browser's edits when loaded ---------- */
+  document.querySelectorAll('.stage > section').forEach(s => { assignIds(s); applyTo(s); });
+  loadLocal().then(local => {
+    if (!local || !local.slides) return;
+    const ids = new Set([...Object.keys(local.slides), ...Object.keys(edits.slides)]);
+    const changed = [...ids].filter(id => JSON.stringify(local.slides[id]) !== JSON.stringify(edits.slides[id]));
+    edits = local;
+    changed.forEach(id => { const s = secById(id); if (s) rerender(s); });
+  });
+  return {toggle, get edits(){ return edits; }};
+})();
 route();
 
 </script>
